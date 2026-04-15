@@ -16,16 +16,11 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddAuthorization();
 
-
-
-// ✅ FIX: REGISTER MenuDbContext
 builder.Services.AddDbContext<MenuDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// ✅ REGISTER YOUR SERVICES
 builder.Services.AddScoped<MenuRepository>();
 builder.Services.AddScoped<MenuService>();
-
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddScoped<IdentityUserAccessor>();
