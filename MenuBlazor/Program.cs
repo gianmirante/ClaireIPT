@@ -18,6 +18,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddDbContext<MenuDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddScoped<MenuRepository>();
 
 builder.Services.AddCascadingAuthenticationState();
